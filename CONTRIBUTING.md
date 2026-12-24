@@ -45,5 +45,5 @@ Submitting code that you write is very helpful and greatly appreciated if you do
 4. **Pushing** the changes to your fork and opening a **Pull Request** on this repo!
 
 
-# Thanks for contributing to JoinLeavePlus :3
+# Thanks for contributing to JoinLeavePlus :D
 As I said before contributing is greatly appreciated and helps me a lot. Thanks!
