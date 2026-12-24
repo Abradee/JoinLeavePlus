@@ -1,3 +1,5 @@
+Required Notice: Copyright 2026 abradee JoinLeavePlus under the PolyForm Shield 1.0.0 License
+
 [![Patreon](https://img.shields.io/badge/Support%20On%20Patreon-8A2BE2)](https://patreon.com/abradee)
 
 JoinLeavePlus is a very easy to use and lightweight plugin for your Minecraft server that allows you to customize some events that happen when a player joins or leaves. It can change chat join messages, titles on join, sounds on join, and more to come! 
