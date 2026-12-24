@@ -1,4 +1,4 @@
-Required Notice: Copyright [2026] [abradee] (JoinLeavePlus)[https://modrinth.com/plugin/joinleaveplus]
+Required Notice: Copyright [2026] [abradee] [https://modrinth.com/plugin/joinleaveplus](JoinLeavePlus)
 
 [![Patreon](https://img.shields.io/badge/Support%20On%20Patreon-8A2BE2)](https://patreon.com/abradee)
 
