@@ -1,4 +1,4 @@
-Required Notice: Copyright [2026] [abradee] [https://modrinth.com/plugin/joinleaveplus](JoinLeavePlus)
+Required Notice: Copyright 2026 abradee JoinLeavePlus under the PolyForm Shield 1.0.0 License
 
 [![Patreon](https://img.shields.io/badge/Support%20On%20Patreon-8A2BE2)](https://patreon.com/abradee)
 
