@@ -59,29 +59,44 @@ public final class JoinLeavePlus extends JavaPlugin {
 
         getLogger().info("The plugin has started.");
         getLogger().info("Feel free to donate through https://patreon.com/abradee");
-        new ModrinthUpdateChecker("joinleaveplus", "paper", null)
-                .checkVersion(latestVersion -> {
-                    String currentVersion = getDescription().getVersion();
+        String currentVersion = getDescription().getVersion();
 
-                    if (currentVersion.contains("-BUILD") || currentVersion.contains("-SNAPSHOT")) {
-                        getLogger().warning("Running a development build (" + currentVersion + "). Skipping update check.");
-                        getLogger().warning("Development builds are NOT for anything outside of testing.");
-                        getLogger().warning("See https://abradee.github.io/JoinLeavePlus/docs/development-build.html for more info.");
-                        return;
-                    }
+        ModrinthUpdateChecker.paper("joinleaveplus")
+                .onVersion(version -> {
+                    String latestVersion = version.strippedVersionNumber();
+                    int comparison = compareVersions(currentVersion, latestVersion);
 
-                    if (currentVersion.equals(latestVersion)) { // later change this to just check if the version is lower or higher than the posted version due to unreleased versions saying they're old.
+                    if (comparison == 0) {
                         getLogger().info("You are running the latest version!");
+                    } else if (comparison > 0) {
+                        getLogger().info("You are running a newer/unreleased version (v" + currentVersion + "). Latest posted: v" + latestVersion);
                     } else {
                         getLogger().warning("A new update is available: v" + latestVersion);
                         getLogger().warning("Your current version: v" + currentVersion);
                         getLogger().warning("Download it here: https://modrinth.com/plugin/joinleaveplus");
                     }
-                });
+                })
+                .onError(error -> getLogger().warning("Failed to check for updates: " + error.getMessage()))
+                .check();
     }
 
     public boolean isPlaceholderApiPresent() {
         return placeholderApiPresent;
+    }
+
+    private int compareVersions(String v1, String v2) {
+        String[] parts1 = v1.replaceAll("^v", "").split("-")[0].split("\\.");
+        String[] parts2 = v2.replaceAll("^v", "").split("-")[0].split("\\.");
+
+        int length = Math.max(parts1.length, parts2.length);
+        for (int i = 0; i < length; i++) {
+            int num1 = i < parts1.length ? Integer.parseInt(parts1[i]) : 0;
+            int num2 = i < parts2.length ? Integer.parseInt(parts2[i]) : 0;
+
+            if (num1 < num2) return -1;
+            if (num1 > num2) return 1;
+        }
+        return 0;
     }
 
     @Override
