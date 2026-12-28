@@ -6,6 +6,7 @@ authors: [ abradee ]
 description: Plugin that changes the join/leave messages with a configured message.
 website: https://modrinth.com/plugins/joinleaveplus
 softdepend: [PlaceholderAPI, ProtocolLib]
+folia-supported: true
 
 commands:
   joinleaveplus:
