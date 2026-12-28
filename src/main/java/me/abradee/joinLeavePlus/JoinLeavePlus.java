@@ -14,6 +14,8 @@ package me.abradee.joinLeavePlus;
 import me.abradee.joinLeavePlus.Listeners.*;
 import me.abradee.joinLeavePlus.Commands.AboutCommand;
 import me.abradee.joinLeavePlus.Commands.JoinLeavePlusCommand;
+import org.bstats.bukkit.Metrics;
+import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
@@ -25,6 +27,11 @@ public final class JoinLeavePlus extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        // bstats
+        int pluginId = 36344;
+        Metrics metrics = new Metrics(this, pluginId);
+        
+        // main statup tasks
         saveDefaultConfig();
         getLogger().info("JoinLeavePlus is initializing...");
         getServer().getPluginManager().registerEvents(new MainListener(), this);
