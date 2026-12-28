@@ -30,7 +30,7 @@ public class JoinMessageListener {
         Player player = e.getPlayer();
         if (player.isOp() && plugin.isUpdateAvailable()) {
             player.sendMessage(MiniMessage.miniMessage().deserialize(
-                    "<red>[JoinLeavePlus]</red> <green>A new update is available!</green>\n" +
+                    "[<green>Join</green><red>Leave</red><green>Plus</green>]<green>A new update is available!</green>\n" +
                             "<yellow><click:open_url:'https://modrinth.com/plugin/joinleaveplus'><u>https://modrinth.com/plugin/joinleaveplus</u></click></yellow>"
             ));
         }
