@@ -30,7 +30,7 @@ public final class JoinLeavePlus extends JavaPlugin {
         // bstats
         int pluginId = 36344;
         Metrics metrics = new Metrics(this, pluginId);
-        
+
         // main statup tasks
         saveDefaultConfig();
         getLogger().info("JoinLeavePlus is initializing...");
