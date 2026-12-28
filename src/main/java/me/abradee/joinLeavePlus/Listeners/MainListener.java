@@ -18,6 +18,7 @@ import me.abradee.joinLeavePlus.Listeners.Join.JoinMessageListener;
 import me.abradee.joinLeavePlus.Listeners.Join.JoinSoundListener;
 import me.abradee.joinLeavePlus.Listeners.Join.JoinTitleListener;
 import me.abradee.joinLeavePlus.Listeners.Leave.LeaveMessageListener;
+import me.abradee.joinLeavePlus.manager.KnownPlayersManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -25,7 +26,14 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
+
+
 public class MainListener implements Listener {
+    private final KnownPlayersManager knownPlayers;
+
+    public MainListener(KnownPlayersManager knownPlayers) {
+        this.knownPlayers = knownPlayers;
+    }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent e) {
@@ -40,7 +48,7 @@ public class MainListener implements Listener {
         Player player = e.getPlayer();
         String name = player.getName();
 
-        if (!player.hasPlayedBefore()) {
+        if (knownPlayers.add(player.getUniqueId())) {
             if (useFirstJoinMessages) {
                 FirstJoinMessageListener.handle(e, name);
             } else {

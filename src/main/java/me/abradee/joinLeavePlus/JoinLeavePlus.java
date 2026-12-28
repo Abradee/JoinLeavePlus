@@ -14,6 +14,7 @@ package me.abradee.joinLeavePlus;
 import me.abradee.joinLeavePlus.Listeners.*;
 import me.abradee.joinLeavePlus.Commands.AboutCommand;
 import me.abradee.joinLeavePlus.Commands.JoinLeavePlusCommand;
+import me.abradee.joinLeavePlus.manager.KnownPlayersManager;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
@@ -34,7 +35,8 @@ public final class JoinLeavePlus extends JavaPlugin {
         // main statup tasks
         saveDefaultConfig();
         getLogger().info("JoinLeavePlus is initializing...");
-        getServer().getPluginManager().registerEvents(new MainListener(), this);
+        knownPlayersManager = new KnownPlayersManager(this);
+        getServer().getPluginManager().registerEvents(new MainListener(knownPlayersManager), this);
         getCommand("about-joinleaveplus").setExecutor(new AboutCommand());
 
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
@@ -88,6 +90,11 @@ public final class JoinLeavePlus extends JavaPlugin {
 
     public boolean isPlaceholderApiPresent() {
         return placeholderApiPresent;
+    }
+    private KnownPlayersManager knownPlayersManager;
+
+    public KnownPlayersManager getKnownPlayersManager() {
+        return knownPlayersManager;
     }
 
     private int compareVersions(String v1, String v2) {
