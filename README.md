@@ -64,60 +64,56 @@ Default config:
 #|  |  | . | |   |  |__| -_| .'| | | -_|   __| | | |_ -|
 #|_____|___|_|_|_|_____|___|__,|\_/|___|__|  |_|___|___|
 # developed by abradee
-# (c) 2020-2026 abradee
-# (c) 2025-2026 JoinLeavePlus under GPL-3.0 license
+# (c) 2020-2027 abradee
+# (c) 2025-2027 JoinLeavePlus under PolyForm Shield License 1.0.0
 
-# Configure your join and leave messages here!
-# Note: supports EITHER MiniMessage or legacy formatting
+# true/false turns things on/off (must be lowercase).
+# Use MiniMessage or legacy color codes, not both.
 
-# TOGGLES
-# You either put true or false here. It is case sensitive and needs to be all lowercase.
+# --- Chat messages ---
+# %player% = player name. PlaceholderAPI works here too:
+# https://abradee.github.io/joinleaveplus-papi/
 first-time-join-messages: true
-join-messages: true
-leave-messages: true
-
-first-time-join-sounds: true
-join-sounds: true
-
-first-time-join-books: true
-
-first-time-join-titles: true
-join-titles: true
-
-# CHAT MESSAGES
 first-time-join:
   - "<gold><b>[+] </b><aqua>%player% </aqua><gradient:#ffff55:#ffaa00>joined for the first time!</gradient> <white>Welcome aboard!</white>"
   - "<gold><b>[+] </b><aqua>%player% </aqua><gray>is new here!</gray> <yellow>Say hello and show them around!</yellow>"
   - "<gold><b>[+] </b><aqua>%player% </aqua><light_purple>just started their grand adventure today!</light_purple>"
 
+join-messages: true
 join:
   - "<green><b>[+] </b><green>%player% </green><gray>joined the game.</gray> <gradient:#55ff55:#ffffff>Hope they brought pizza!</gradient>"
   - "<green><b>[+] </b><green>%player% </green><gray>entered the planet.</gray> <white>Good to see you!</white>"
   - "<green><b>[+] </b><green>%player% </green><gradient:#55ff55:#ffff55>has successfully connected.</gradient> <gray>Ready for action!</gray>"
 
+leave-messages: true
 leave:
   - "<red><b>[-] </b><red>%player% </red><gray>has left the server.</gray> <gradient:#ff5555:#ffaa00>See you next time!</gradient>"
   - "<red><b>[-] </b><red>%player% </red><gray>disconnected from the planet.</gray>"
   - "<red><b>[-] </b><red>%player% </red><gradient:#ff5555:#ffffff>has vanished into thin air.</gradient>"
 
-# TITLE MESSAGES
-join-title:
-  - "<green><b>Welcome to the server!</b></green>"
-join-subtitle:
-  - "Have fun!"
+# --- Titles ---
+first-time-join-titles: true
 first-time-join-title:
   - "<green><b>Welcome to the server!</b></green>"
 first-time-join-subtitle:
   - "Check out the server!"
 
-# SOUNDS
+join-titles: true
+join-title:
+  - "<green><b>Welcome to the server!</b></green>"
+join-subtitle:
+  - "Have fun!"
+
+# --- Sounds (Minecraft sound names) ---
+first-time-join-sounds: true
 first-join-sound: "minecraft:ui.toast.challenge_complete"
+
+join-sounds: true
 join-sound: "minecraft:entity.experience_orb.pickup"
 
-# BOOKS
-# This field is recommended to be used for showing rules and server info to the player on the first time they join.
-# \n works for newlines, \t works for tabs, you can also use EITHER MiniMessage or Legacy Color Coding. Not both message formats.
-
+# --- First join book ---
+# These work for rules. One entry = one page, \n = new line.
+first-time-join-books: true
 book-title: "Welcome To the Server"
 book-author: "Server"
 book-pages:
@@ -126,4 +122,7 @@ book-pages:
   - "If you see this, report to your server administrator to either toggle the books off or write something here."
 ```
 
-If you have anything to say, submit it in our github issues. This can be a feature request or a bug report. If you have anything very important, email me at `abradee@proton.me`
+*If you have anything to say, submit it in our github issues. This can be a feature request or a bug report. If you have anything very important, email me at `abradee@proton.me`
+
+We collect annoynomous usage data with [bStats](https://bstats.org/plugin/bukkit/Join%20Leave%20Plus/36344). You can opt out in `/plugins/bStats/config.yml`.
+*
