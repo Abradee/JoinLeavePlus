@@ -122,7 +122,6 @@ book-pages:
   - "If you see this, report to your server administrator to either toggle the books off or write something here."
 ```
 
-*If you have anything to say, submit it in our github issues. This can be a feature request or a bug report. If you have anything very important, email me at `abradee@proton.me`
+*If you have anything to say, submit it in our github issues. This can be a feature request or a bug report. If you have anything very important, email me at `abradee@proton.me`*
 
-We collect annoynomous usage data with [bStats](https://bstats.org/plugin/bukkit/Join%20Leave%20Plus/36344). You can opt out in `/plugins/bStats/config.yml`.
-*
+*We collect annoynomous usage data with [bStats](https://bstats.org/plugin/bukkit/Join%20Leave%20Plus/36344). You can opt out in `/plugins/bStats/config.yml`.*
