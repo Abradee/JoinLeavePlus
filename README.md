@@ -1,9 +1,17 @@
 [![Patreon](https://img.shields.io/badge/Support%20On%20Patreon-8A2BE2)](https://patreon.com/abradee)
 
-### 🎉 Thanks for so many downloads! 🎉
-
 JoinLeavePlus is a simple and lightweight plugin for Minecraft Paper server owners that expands events that occur when a player joins, leaves, or joins for the first time. It includes PlaceholderAPI support, MiniMessage, rulebooks, and lots more!
 
+## Features
+- Customizable Join Messages
+- Customizable First-Join Messages
+- Customizable Leave Messages
+- First-join rulebooks
+- Join titles
+- Join Sounds
+- PAPI Support
+- Either legacy color coding or MiniMessage
+- *And many more to come!*
 ## Simple guides on the features
 
 <details>
