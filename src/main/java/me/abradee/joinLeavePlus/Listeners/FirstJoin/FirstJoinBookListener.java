@@ -10,28 +10,33 @@
 
 package me.abradee.joinLeavePlus.Listeners.FirstJoin;
 
+import net.kyori.adventure.inventory.Book;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.event.player.PlayerJoinEvent;
-import net.kyori.adventure.inventory.Book;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class FirstJoinBookListener {
     public static void handle(PlayerJoinEvent e, String name) {
-        String firstJoinBookTitle = JavaPlugin.getProvidingPlugin(FirstJoinMessageListener.class).getConfig().getString("book-title", "Welcome!");
-        String firstJoinBookAuthor = JavaPlugin.getProvidingPlugin(FirstJoinMessageListener.class).getConfig().getString("book-author", "Staff");
-        java.util.List<String> firstJoinBookPages = JavaPlugin.getProvidingPlugin(FirstJoinMessageListener.class).getConfig().getStringList("book-pages");
+        JavaPlugin plugin = JavaPlugin.getProvidingPlugin(FirstJoinBookListener.class);
+        String firstJoinBookTitle = plugin.getConfig().getString("book-title", "Welcome!");
+        String firstJoinBookAuthor = plugin.getConfig().getString("book-author", "Staff");
+        List<String> firstJoinBookPages = plugin.getConfig().getStringList("book-pages");
 
-        Book.Builder bookBuilder = Book.builder()
-                .title(parseText(firstJoinBookTitle))
-                .author(parseText(firstJoinBookAuthor));
-
+        List<Component> pages = new ArrayList<>();
         for (String pageText : firstJoinBookPages) {
-            bookBuilder.addPage(parseText(pageText));
+            pages.add(parseText(pageText));
         }
 
-        Book firstJoinBook = bookBuilder.build();
+        Book firstJoinBook = Book.book(
+                parseText(firstJoinBookTitle),
+                parseText(firstJoinBookAuthor),
+                pages
+        );
 
         e.getPlayer().openBook(firstJoinBook);
     }
