@@ -18,7 +18,7 @@ import me.abradee.joinLeavePlus.Listeners.Join.JoinMessageListener;
 import me.abradee.joinLeavePlus.Listeners.Join.JoinSoundListener;
 import me.abradee.joinLeavePlus.Listeners.Join.JoinTitleListener;
 import me.abradee.joinLeavePlus.Listeners.Leave.LeaveMessageListener;
-import me.abradee.joinLeavePlus.manager.KnownPlayersManager;
+import me.abradee.joinLeavePlus.Managers.KnownPlayersManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

@@ -14,7 +14,7 @@ package me.abradee.joinLeavePlus;
 import me.abradee.joinLeavePlus.Listeners.*;
 import me.abradee.joinLeavePlus.Commands.AboutCommand;
 import me.abradee.joinLeavePlus.Commands.JoinLeavePlusCommand;
-import me.abradee.joinLeavePlus.manager.KnownPlayersManager;
+import me.abradee.joinLeavePlus.Managers.KnownPlayersManager;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
