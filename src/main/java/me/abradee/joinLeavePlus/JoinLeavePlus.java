@@ -17,7 +17,6 @@ import me.abradee.joinLeavePlus.Commands.JoinLeavePlusCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
-import java.util.Objects;
 
 
 public final class JoinLeavePlus extends JavaPlugin {
