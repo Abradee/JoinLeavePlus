@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import me.abradee.joinLeavePlus.Commands.SubCommands.ConfigCommand;
 import me.abradee.joinLeavePlus.Commands.SubCommands.ReloadCommand;
+import me.abradee.joinLeavePlus.Commands.SubCommands.ResetKnownPlayerCommand;
 import me.abradee.joinLeavePlus.GUI.ConfigGui;
 import me.abradee.joinLeavePlus.JoinLeavePlus;
 import net.kyori.adventure.text.Component;
@@ -23,7 +24,7 @@ public class JoinLeavePlusCommand implements CommandExecutor, TabCompleter {
 
     public JoinLeavePlusCommand(JoinLeavePlus plugin, @Nullable ConfigGui configGui) {
         registerSubCommand(new ReloadCommand(plugin));
-        // Uncomment below if you want /jlp config registered:
+        registerSubCommand(new ResetKnownPlayerCommand(plugin));
         // registerSubCommand(new ConfigCommand(configGui));
     }
 
