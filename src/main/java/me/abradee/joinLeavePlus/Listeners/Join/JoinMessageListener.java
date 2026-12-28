@@ -10,18 +10,31 @@
 
 package me.abradee.joinLeavePlus.Listeners.Join;
 
+import me.abradee.joinLeavePlus.JoinLeavePlus;
 import me.abradee.joinLeavePlus.Hooks.PAPIHook;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class JoinMessageListener {
     public static void handle(PlayerJoinEvent e, String name) {
-        java.util.List<String> joinMessages = JavaPlugin.getProvidingPlugin(JoinMessageListener.class)
+        JoinLeavePlus plugin = JavaPlugin.getPlugin(JoinLeavePlus.class);
+
+        java.util.List<String> joinMessages = plugin
                 .getConfig()
                 .getStringList("join");
+
+        Player player = e.getPlayer();
+        if (player.isOp() && plugin.isUpdateAvailable()) {
+            player.sendMessage(MiniMessage.miniMessage().deserialize(
+                    "<red>[JoinLeavePlus]</red> <green>A new update is available!</green>\n" +
+                            "<yellow><click:open_url:'https://modrinth.com/plugin/joinleaveplus'><u>https://modrinth.com/plugin/joinleaveplus</u></click></yellow>"
+            ));
+        }
+
         if (joinMessages.isEmpty()) return;
 
         int joinIndex = java.util.concurrent.ThreadLocalRandom.current().nextInt(joinMessages.size());
@@ -31,12 +44,12 @@ public class JoinMessageListener {
 
         if (msg.contains("<")) {
             if (papiEnabled) {
-                msg = PAPIHook.parseToMiniMessage(e.getPlayer(), msg);
+                msg = PAPIHook.parseToMiniMessage(player, msg);
             }
             e.joinMessage(MiniMessage.miniMessage().deserialize(msg));
         } else {
             if (papiEnabled) {
-                msg = PAPIHook.apply(e.getPlayer(), msg);
+                msg = PAPIHook.apply(player, msg);
             }
             e.joinMessage(LegacyComponentSerializer.legacySection().deserialize(msg));
         }
