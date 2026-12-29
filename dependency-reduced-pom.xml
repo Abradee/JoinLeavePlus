@@ -4,7 +4,7 @@
   <groupId>me.abradee</groupId>
   <artifactId>JoinLeavePlus</artifactId>
   <name>JoinLeavePlus</name>
-  <version>1.8.0-BUILD-3</version>
+  <version>1.8.1</version>
   <build>
     <defaultGoal>clean package</defaultGoal>
     <resources>
@@ -37,7 +37,7 @@
           <relocations>
             <relocation>
               <pattern>org.bstats</pattern>
-              <shadedPattern>me.abradee.joinLeavePlus</shadedPattern>
+              <shadedPattern>me.abradee.joinLeavePlus.bstats</shadedPattern>
             </relocation>
           </relocations>
         </configuration>
