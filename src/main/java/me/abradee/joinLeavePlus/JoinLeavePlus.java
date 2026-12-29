@@ -16,7 +16,6 @@ import me.abradee.joinLeavePlus.Commands.AboutCommand;
 import me.abradee.joinLeavePlus.Commands.JoinLeavePlusCommand;
 import me.abradee.joinLeavePlus.Managers.KnownPlayersManager;
 import org.bstats.bukkit.Metrics;
-import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
@@ -25,6 +24,7 @@ import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
 public final class JoinLeavePlus extends JavaPlugin {
     // private ConfigGui configGui;
     private boolean placeholderApiPresent = false;
+    private boolean updateAvailable = false;
 
     @Override
     public void onEnable() {
@@ -82,6 +82,7 @@ public final class JoinLeavePlus extends JavaPlugin {
                         getLogger().warning("A new update is available: v" + latestVersion);
                         getLogger().warning("Your current version: v" + currentVersion);
                         getLogger().warning("Download it here: https://modrinth.com/plugin/joinleaveplus");
+                        this.updateAvailable = true;
                     }
                 })
                 .onError(error -> getLogger().warning("Failed to check for updates: " + error.getMessage()))
@@ -95,6 +96,10 @@ public final class JoinLeavePlus extends JavaPlugin {
 
     public KnownPlayersManager getKnownPlayersManager() {
         return knownPlayersManager;
+    }
+
+    public boolean isUpdateAvailable() {
+        return updateAvailable;
     }
 
     private int compareVersions(String v1, String v2) {
